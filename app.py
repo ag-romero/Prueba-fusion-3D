@@ -127,7 +127,7 @@ with left:
         zm = minor * np.sin(vv)
         fig3d.add_trace(go.Scatter3d(
             x=xm, y=ym, z=zm, mode="lines", name="Líneas de campo (esquema)" if phase == 0 else None,
-            legendgroup="field", showlegend=(phase == 0),
+            legendgroup="field", showlegend=bool(phase == 0),
             line=dict(color="#69c9b0", width=2, dash="dash"), hoverinfo="skip",
         ))
     fig3d.update_layout(
