@@ -140,7 +140,9 @@ def test_package_version_matches_project_metadata() -> None:
 
     project_file = Path(__file__).resolve().parents[1] / "pyproject.toml"
     project_text = project_file.read_text(encoding="utf-8")
-    version_match = re.search(r'^version = "([^"]+)"
+
+    assert __version__ == "2.0.2"
+    assert 'version = "2.0.2"' in project_text
 
 
 def test_nonnegative_state_and_loss_series() -> None:
