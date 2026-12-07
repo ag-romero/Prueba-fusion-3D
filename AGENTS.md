@@ -11,6 +11,7 @@ Mantener y ampliar el Laboratorio Virtual de Fusión de forma modular, verificab
 3. Leer `docs/CODE_REFERENCE.md` solo para las interfaces relacionadas con la tarea.
 4. Leer `docs/PHYSICS_MODEL.md` antes de modificar ecuaciones, parámetros o explicaciones físicas.
 5. Inspeccionar el código y las pruebas concretas antes de proponer cambios. No cargar todos los archivos del repositorio sin necesidad: mantener el contexto enfocado.
+6. Consultar `docs/VERSIONING.md` y `docs/PROJECT_MAP.md` antes de planificar una actualización o preparar una versión.
 
 ## Fuentes de verdad y documentación obsoleta
 
@@ -35,6 +36,8 @@ Mantener y ampliar el Laboratorio Virtual de Fusión de forma modular, verificab
 ## Documentación y comentarios
 
 - La documentación de arquitectura y contexto vive principalmente en `docs/`.
+- Mantener `docs/PROJECT_MAP.md` como mapa conceptual vivo; distinguir siempre capacidades existentes de ideas propuestas.
+- Seguir `docs/VERSIONING.md` al proponer versiones, hitos, etiquetas o ramas.
 - Mantener el código legible mediante nombres claros y tipos; no describir línea por línea lo que el código ya expresa.
 - Usar docstrings breves para contratos de funciones y clases públicas.
 - Añadir comentarios en el código solo cuando expliquen una decisión, una limitación o un motivo no evidente.
@@ -60,6 +63,10 @@ No modificar una prueba solo para hacer pasar una implementación incorrecta. La
 
 ## Cambios y control de versiones
 
+- Aplicar la convención de `docs/VERSIONING.md`: generaciones principales para cambios arquitectónicos relevantes, versiones menores para capacidades y mejoras que caben en la arquitectura vigente, y parches para correcciones.
+- No crear una rama por cada versión menor: la línea 2.x se desarrolla en `version-2`; `main` conserva el prototipo original.
+- Evaluar la arquitectura al llegar a 2.9; continuar con 2.10 si sigue siendo adecuada. La evaluación también puede adelantarse ante una limitación seria.
+- Crear una nueva rama de generación solo cuando la evaluación justifique una nueva arquitectura y el responsable lo apruebe.
 - Trabajar en una rama de desarrollo, nunca directamente en `main`.
 - No fusionar, publicar, desplegar ni eliminar ramas sin autorización explícita del responsable del proyecto.
 - Antes de modificar archivos existentes, inspeccionar su versión actual y el historial relevante.

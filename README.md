@@ -44,6 +44,8 @@ Para publicar esta versión, configurar el despliegue para usar la rama de desar
 ## Documentación
 
 - [`AGENTS.md`](AGENTS.md): reglas para agentes de programación.
+- [`docs/PROJECT_MAP.md`](docs/PROJECT_MAP.md): mapa conceptual vivo de capacidades, relaciones y oportunidades.
+- [`docs/VERSIONING.md`](docs/VERSIONING.md): política de generaciones, versiones menores, parches y ramas.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): organización del sistema.
 - [`docs/CODE_REFERENCE.md`](docs/CODE_REFERENCE.md): catálogo de interfaces, parámetros y funciones.
 - [`docs/DATA_FLOW.md`](docs/DATA_FLOW.md): flujo de información.
