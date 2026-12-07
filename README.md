@@ -1,4 +1,4 @@
-# Laboratorio Virtual de Fusión — versión 2.0 (base modular)
+# Laboratorio Virtual de Fusión — versión 2.0.1 (base modular)
 
 Aplicación educativa en Python con una visualización 3D conceptual de un tokamak y un modelo normalizado de balance energético.
 
@@ -19,7 +19,7 @@ Consulta [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) para el mapa completo y 
 
 ## Ejecutar en una computadora
 
-Requiere Python 3.10 o superior.
+Requiere Python 3.10 o superior. La integración continua comprueba Python 3.10–3.13.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -31,6 +31,7 @@ streamlit run app.py
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
+python -m ruff check .
 ```
 
 Las pruebas comprueban contratos del software; no certifican la fidelidad del modelo físico.

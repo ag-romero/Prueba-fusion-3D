@@ -46,7 +46,7 @@ def main() -> None:
         st.subheader("Reactor tokamak en 3D")
         st.plotly_chart(
             build_tokamak_figure(),
-            use_container_width=True,
+            width="stretch",
             config={"displaylogo": False, "scrollZoom": True},
         )
         st.caption(
@@ -58,13 +58,13 @@ def main() -> None:
         st.subheader("Evolución del plasma")
         st.plotly_chart(
             build_thermal_chart(result),
-            use_container_width=True,
+            width="stretch",
         )
 
     st.subheader("Balance energético conceptual")
     st.plotly_chart(
         build_energy_chart(result),
-        use_container_width=True,
+        width="stretch",
     )
 
     render_reaction_section()

@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from fusion_lab.domain.parameters import SimulationParameters
+from fusion_lab.domain.results import SimulationResult
 from fusion_lab.domain.simulation import simulate
 
 
@@ -31,6 +32,35 @@ def test_all_result_series_have_same_length_and_finite_values() -> None:
 
     assert all(len(values) == len(result.time) for values in series)
     assert all(np.isfinite(values).all() for values in series)
+
+
+def test_result_arrays_are_copied_and_read_only() -> None:
+    source = np.arange(4, dtype=np.float64)
+    result = SimulationResult(
+        time=source,
+        thermal_index=source,
+        external_heating=source,
+        fusion_power_index=source,
+        transport_loss_index=source,
+        radiation_loss_index=source,
+        total_loss_index=source,
+    )
+
+    source[0] = 99.0
+    result_arrays = (
+        result.time,
+        result.thermal_index,
+        result.external_heating,
+        result.fusion_power_index,
+        result.transport_loss_index,
+        result.radiation_loss_index,
+        result.total_loss_index,
+    )
+    for values in result_arrays:
+        assert values[0] == pytest.approx(0.0)
+        assert not values.flags.writeable
+        with pytest.raises(ValueError):
+            values[0] = 1.0
 
 
 def test_nonnegative_state_and_loss_series() -> None:
@@ -69,6 +99,23 @@ def test_external_heating_is_constant_and_matches_input() -> None:
 )
 def test_invalid_parameters_are_rejected(field: str, value: float) -> None:
     with pytest.raises(ValueError):
+        SimulationParameters(**{field: value})
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("heating_index", True),
+        ("confinement_index", np.bool_(False)),
+        ("duration", "60"),
+        ("dt", np.array([0.05])),
+    ],
+)
+def test_boolean_and_non_scalar_parameters_are_rejected(
+    field: str,
+    value: object,
+) -> None:
+    with pytest.raises(TypeError):
         SimulationParameters(**{field: value})
 
 

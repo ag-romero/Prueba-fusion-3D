@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## 2.0.1 — correcciones de mantenimiento
+
+- Se rechazan booleanos y entradas que no sean escalares reales en los parámetros del modelo.
+- Los resultados realizan copias independientes de sus arreglos NumPy y los exponen como solo lectura.
+- Se sustituyó el argumento obsoleto `use_container_width` por `width="stretch"` y se elevó la versión mínima de Streamlit a 1.51, que admite ese parámetro.
+- Se incorporó Ruff como comprobación estática automática en integración continua.
+- Se ampliaron las pruebas para cubrir los casos de validación y la inmutabilidad de los resultados.
+- No se agregaron capacidades ni funciones visibles nuevas al simulador.
+
 ## 2.0.0 — base modular inicial
 
 - Separación del punto de entrada, el dominio, la interfaz y la visualización.

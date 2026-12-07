@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+import numbers
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,10 +27,12 @@ class SimulationParameters:
             "dt": (self.dt, 0.005, 0.1),
         }
         for name, (value, minimum, maximum) in ranges.items():
+            if isinstance(value, bool) or not isinstance(value, numbers.Real):
+                raise TypeError(f"{name} debe ser numérico")
             try:
                 finite = math.isfinite(value)
-            except TypeError as exc:
-                raise TypeError(f"{name} debe ser numérico") from exc
+            except OverflowError:
+                finite = False
             if not finite:
                 raise ValueError(f"{name} debe ser un número finito")
             if not minimum <= value <= maximum:

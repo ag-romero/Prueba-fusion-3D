@@ -23,7 +23,7 @@ Dataclass inmutable con los parámetros normalizados que recibe el modelo.
 | `duration` | `60.0` | 1.0–120.0 | Duración del tiempo representado, arbitraria |
 | `dt` | `0.05` | 0.005–0.1 | Paso temporal máximo solicitado, arbitrario; el paso efectivo se ajusta para cubrir exactamente `duration` |
 
-La clase valida que los campos sean numéricos finitos y estén en los rangos definidos. El integrador trata `dt` como paso máximo y calcula un paso efectivo compatible con la duración total. Estos valores no son unidades físicas ni consignas de operación.
+La clase acepta valores escalares reales finitos dentro de los rangos definidos. Rechaza explícitamente booleanos y entradas no escalares. El integrador trata `dt` como paso máximo y calcula un paso efectivo compatible con la duración total. Estos valores no son unidades físicas ni consignas de operación.
 
 ### `fusion_lab.domain.results.SimulationResult`
 
@@ -37,7 +37,7 @@ Dataclass que transporta las series temporales:
 - `radiation_loss_index`: pérdidas radiativas ilustrativas.
 - `total_loss_index`: suma de pérdidas de transporte y radiativas.
 
-Todas las series son arreglos NumPy de valores `float64`.
+Todas las series son arreglos NumPy de valores `float64`. Al construir el resultado, cada serie se copia y se marca como solo lectura; modificar el arreglo de origen o intentar escribir en el resultado no altera sus datos.
 
 ### `fusion_lab.domain.simulation.simulate(parameters) -> SimulationResult`
 
