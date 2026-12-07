@@ -1,0 +1,1 @@
+"""Constructores de figuras; no contienen lógica de interfaz."""
