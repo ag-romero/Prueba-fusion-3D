@@ -23,16 +23,16 @@ from fusion_lab.visualization.tokamak import build_tokamak_figure
 def main() -> None:
     """Construye la página y conecta interfaz, modelo y visualizaciones."""
     st.set_page_config(
-        page_title="Laboratorio virtual de fusión",
+        page_title="Laboratorio Virtual de Fusión",
         page_icon="⚛️",
         layout="centered",
         initial_sidebar_state="collapsed",
     )
     apply_mobile_styles()
 
-    st.title("⚛️ Laboratorio virtual de fusión")
+    st.title("Laboratorio Virtual de Fusión")
     st.caption(
-        "Modelo educativo interactivo · balance energético conceptual de un plasma"
+        "Prototipo visual · modelo educativo interactivo de balance energético"
     )
 
     parameters = render_controls()
