@@ -5,9 +5,25 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from fusion_lab import __version__
 from fusion_lab.domain.parameters import SimulationParameters
 from fusion_lab.domain.results import SimulationResult
 from fusion_lab.domain.simulation import simulate
+
+
+def _make_result(**overrides: object) -> SimulationResult:
+    source = np.arange(4, dtype=np.float64)
+    values: dict[str, object] = {
+        "time": source,
+        "thermal_index": source,
+        "external_heating": source,
+        "fusion_power_index": source,
+        "transport_loss_index": source,
+        "radiation_loss_index": source,
+        "total_loss_index": source,
+    }
+    values.update(overrides)
+    return SimulationResult(**values)
 
 
 def test_default_simulation_has_expected_time_grid() -> None:
@@ -34,17 +50,9 @@ def test_all_result_series_have_same_length_and_finite_values() -> None:
     assert all(np.isfinite(values).all() for values in series)
 
 
-def test_result_arrays_are_copied_and_read_only() -> None:
+def test_result_arrays_are_copied_and_cannot_be_made_writeable() -> None:
     source = np.arange(4, dtype=np.float64)
-    result = SimulationResult(
-        time=source,
-        thermal_index=source,
-        external_heating=source,
-        fusion_power_index=source,
-        transport_loss_index=source,
-        radiation_loss_index=source,
-        total_loss_index=source,
-    )
+    result = _make_result()
 
     source[0] = 99.0
     result_arrays = (
@@ -61,6 +69,70 @@ def test_result_arrays_are_copied_and_read_only() -> None:
         assert not values.flags.writeable
         with pytest.raises(ValueError):
             values[0] = 1.0
+        with pytest.raises(ValueError):
+            values.setflags(write=True)
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "time",
+        "thermal_index",
+        "external_heating",
+        "fusion_power_index",
+        "transport_loss_index",
+        "radiation_loss_index",
+        "total_loss_index",
+    ],
+)
+def test_result_rejects_non_one_dimensional_series(field: str) -> None:
+    with pytest.raises(ValueError, match="unidimensional"):
+        _make_result(**{field: np.array([[0.0, 1.0]])})
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "thermal_index",
+        "external_heating",
+        "fusion_power_index",
+        "transport_loss_index",
+        "radiation_loss_index",
+        "total_loss_index",
+    ],
+)
+def test_result_rejects_series_with_inconsistent_lengths(field: str) -> None:
+    with pytest.raises(ValueError, match="misma longitud"):
+        _make_result(**{field: np.arange(3, dtype=np.float64)})
+
+
+@pytest.mark.parametrize("invalid_value", [np.nan, np.inf, -np.inf])
+def test_result_rejects_non_finite_values(invalid_value: float) -> None:
+    with pytest.raises(ValueError, match="finitos"):
+        _make_result(thermal_index=np.array([0.0, 1.0, invalid_value, 3.0]))
+
+
+@pytest.mark.parametrize(
+    "invalid_time",
+    [
+        np.array([0.0]),
+        np.array([0.0, 1.0, 1.0, 2.0]),
+        np.array([0.0, 2.0, 1.0, 3.0]),
+    ],
+)
+def test_result_rejects_invalid_time_axis(invalid_time: np.ndarray) -> None:
+    with pytest.raises(ValueError):
+        _make_result(time=invalid_time)
+
+
+def test_package_version_matches_project_metadata() -> None:
+    from pathlib import Path
+    import tomllib
+
+    project_file = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    project_metadata = tomllib.loads(project_file.read_text(encoding="utf-8"))
+
+    assert __version__ == project_metadata["project"]["version"]
 
 
 def test_nonnegative_state_and_loss_series() -> None:

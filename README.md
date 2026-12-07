@@ -1,17 +1,17 @@
-# Laboratorio Virtual de Fusión — versión 2.0.1 (base modular)
+# Laboratorio Virtual de Fusión — versión 2.0.2 (base modular)
 
 Aplicación educativa en Python con una visualización 3D conceptual de un tokamak y un modelo normalizado de balance energético.
 
 > Esta línea de desarrollo reorganiza el prototipo anterior para facilitar su mantenimiento. No representa una nueva validación física: no reproduce ITER ni una central real, y no sirve para diseñar, controlar u operar una instalación.
 
-## Qué cambia en la versión 2.0
+## Qué incluye la generación 2
 
 - Arquitectura modular: dominio, interfaz y visualización separados.
 - Parámetros y resultados con tipos explícitos.
-- Validación de entradas centralizada.
+- Validación centralizada de entradas y resultados.
 - Documentación externa en `docs/` para no llenar el código de comentarios redundantes.
 - `AGENTS.md` con reglas de trabajo y gestión selectiva del contexto para agentes.
-- Pruebas automatizadas iniciales con pytest y workflow de GitHub Actions para ejecutarlas en varias versiones de Python.
+- Pruebas automatizadas con pytest y workflow de GitHub Actions para ejecutarlas en varias versiones de Python.
 
 ## Estructura
 
@@ -40,7 +40,7 @@ Las pruebas comprueban contratos del software; no certifican la fidelidad del mo
 
 La aplicación se ejecuta en un servidor compatible con Streamlit y se abre desde el navegador del teléfono. Streamlit no convierte por sí solo este proyecto en una aplicación Android instalable.
 
-Para publicar esta versión, configurar el despliegue para usar la rama de desarrollo y el archivo `app.py` de esta carpeta. Mantener la versión publicada actual apuntando a la rama estable hasta revisar y aceptar la nueva versión.
+La generación 2 se desarrolla en la rama `version-2`. El prototipo original de `main` se conserva por separado. Consultar [`docs/VERSIONING.md`](docs/VERSIONING.md) antes de preparar cambios, etiquetas o publicaciones.
 
 ## Documentación
 
@@ -52,7 +52,7 @@ Para publicar esta versión, configurar el despliegue para usar la rama de desar
 - [`docs/DATA_FLOW.md`](docs/DATA_FLOW.md): flujo de información.
 - [`docs/PHYSICS_MODEL.md`](docs/PHYSICS_MODEL.md): ecuaciones didácticas y límites.
 - [`docs/VALIDATION.md`](docs/VALIDATION.md): pruebas y su alcance.
-- [`docs/MIGRATION_GUIDE.md`](docs/MIGRATION_GUIDE.md): correspondencia con el prototipo y publicación segura.
+- [`docs/MIGRATION_GUIDE.md`](docs/MIGRATION_GUIDE.md): correspondencia histórica con el prototipo.
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md): historial de esta línea de desarrollo.
 - [`docs/decisions/`](docs/decisions/): decisiones arquitectónicas.
 

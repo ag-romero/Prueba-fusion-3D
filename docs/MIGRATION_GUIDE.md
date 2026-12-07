@@ -1,12 +1,14 @@
-# Guía de migración desde el prototipo
+# Guía histórica de migración desde el prototipo
 
-## Objetivo
+## Propósito y estado
 
-La versión anterior queda como registro del primer avance. La nueva organización se entrega como una línea separada para que se pueda revisar sin reemplazar el prototipo publicado.
+Este documento registra cómo se organizó originalmente la migración desde el prototipo hacia la generación 2. Sus pasos de publicación son históricos: **no deben utilizarse como procedimiento para iniciar nuevas actualizaciones**.
+
+La rama `main` conserva el prototipo original. La generación 2 continúa en la rama `version-2`, que contiene la base modular y sus versiones de mantenimiento. No se debe reemplazar ni modificar `main` como parte del trabajo habitual de esta línea.
 
 ## Correspondencia de archivos
 
-| Prototipo | Versión modular 2.0 |
+| Prototipo | Generación 2 modular |
 |---|---|
 | `app.py` (todo en uno) | `app.py` + `fusion_lab/ui/` + `fusion_lab/visualization/` |
 | `simulation.py` | `fusion_lab/domain/parameters.py`, `results.py` y `simulation.py` |
@@ -15,15 +17,18 @@ La versión anterior queda como registro del primer avance. La nueva organizaci�
 
 ## Compatibilidad
 
-La función anterior `simulate(heating_index=..., ...)` se reemplaza en esta línea por `simulate(SimulationParameters(...))`. Este cambio hace explícito el contrato de entrada y agrupa la validación. El prototipo original permanece en la rama estable y no debe ser sobrescrito durante la revisión.
+La función anterior `simulate(heating_index=..., ...)` se reemplazó en la generación 2 por `simulate(SimulationParameters(...))`. Este cambio hace explícito el contrato de entrada y agrupa la validación. El prototipo original permanece separado en `main`.
 
-## Publicación segura
+## Procedimiento vigente
 
-1. Crear una rama nueva a partir de la versión estable (`main`).
-2. Subir el contenido de esta carpeta a esa rama, conservando las rutas.
-3. Revisar el diff entre `main` y la rama nueva.
-4. Instalar dependencias y ejecutar `python -m pytest -q`.
-5. Probar la aplicación en Streamlit desde esa rama de desarrollo.
-6. Aceptar la versión nueva solo después de la revisión humana; no cambiar el despliegue estable automáticamente.
+Para planificar y revisar futuras actualizaciones de la generación 2:
 
-La creación de una rama y su publicación son operaciones distintas: subir el código a GitHub no cambia por sí solo la aplicación que está desplegada.
+1. Consultar `docs/VERSIONING.md` para respetar la política de ramas y versiones.
+2. Consultar `docs/PROJECT_MAP.md` para identificar el alcance y las relaciones afectadas.
+3. Analizar los contratos, dependencias, pruebas y documentación que podrían cambiar.
+4. Implementar los cambios en el contexto de trabajo aprobado y revisar el diff antes de integrarlos.
+5. Ejecutar `python -m pytest -q` y `python -m ruff check .`.
+6. Actualizar la documentación y el historial de cambios.
+7. Solicitar aprobación humana antes de cualquier escritura, integración, publicación o cambio de despliegue.
+
+La rama `main` no forma parte del procedimiento normal de actualización de la generación 2.

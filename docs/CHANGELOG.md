@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## 2.0.2 — correcciones de integridad y mantenimiento
+
+- Los arreglos de resultados ahora se respaldan en búferes de bytes inmutables; no es posible reactivar su escritura mediante `setflags(write=True)`.
+- `SimulationResult` valida que todas las series sean unidimensionales, tengan la misma longitud, contengan valores finitos y que el eje temporal tenga al menos dos muestras estrictamente crecientes.
+- Se sincronizó la versión del paquete con los metadatos del proyecto.
+- Se ampliaron las pruebas para cubrir inmutabilidad efectiva, dimensiones, longitudes, valores no finitos, eje temporal y consistencia de versión.
+- Se aclaró que la guía de migración es histórica y que la generación 2 se desarrolla en `version-2`.
+- No se agregaron funciones visibles ni capacidades nuevas al simulador.
+
 ## 2.0.1 — correcciones de mantenimiento
 
 - Se rechazan booleanos y entradas que no sean escalares reales en los parámetros del modelo.
