@@ -30,13 +30,10 @@ def apply_mobile_styles() -> None:
 
         .block-container {
           max-width: 1240px;
-          /* Streamlit overlays its header on the main scroll area. Keep the
-             first content block below it so the page can reach a clean top. */
-          padding: 5.5rem 1.25rem 2.25rem;
-        }
-
-        [data-testid="stMain"] {
-          scroll-padding-top: 5.5rem;
+          /* Keep horizontal sizing here; Streamlit manages vertical spacing
+             below its own header and owns the page's scroll region. */
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
         }
 
         h1, h2, h3 {
@@ -125,7 +122,8 @@ def apply_mobile_styles() -> None:
 
         @media (max-width: 600px) {
           .block-container {
-            padding: 5.5rem 0.65rem 1.5rem;
+            padding-left: 0.65rem;
+            padding-right: 0.65rem;
           }
 
           h1 {
