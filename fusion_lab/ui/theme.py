@@ -10,28 +10,17 @@ def apply_mobile_styles() -> None:
     st.markdown(
         """
         <style>
-        :root {
-          color-scheme: dark;
-        }
+        :root { color-scheme: dark; }
 
         .stApp {
-          background: linear-gradient(
-            160deg,
-            #0d1726 0%,
-            #101c2c 58%,
-            #0c1624 100%
-          );
+          background: linear-gradient(160deg, #0d1726 0%, #101c2c 58%, #0c1624 100%);
           color: #e4ebf4;
         }
-
-        [data-testid="stHeader"] {
-          background: rgba(13, 23, 38, 0.92);
-        }
+        [data-testid="stHeader"] { background: rgba(13, 23, 38, 0.92); }
 
         .block-container {
           max-width: 1240px;
-          /* Keep horizontal sizing here; Streamlit manages vertical spacing
-             below its own header and owns the page's scroll region. */
+          /* Streamlit conserva el control del espaciado vertical y del scroll. */
           padding-left: 1.25rem;
           padding-right: 1.25rem;
         }
@@ -40,44 +29,29 @@ def apply_mobile_styles() -> None:
           color: #edf2f8 !important;
           letter-spacing: -0.02em;
         }
-
         h1 {
           font-size: 1.9rem !important;
           font-weight: 650 !important;
           margin-bottom: 0.15rem !important;
         }
-
         h2 {
           font-size: 1.35rem !important;
           font-weight: 600 !important;
           padding-bottom: 0.35rem;
           border-bottom: 1px solid rgba(133, 157, 186, 0.20);
         }
+        h3 { font-size: 1.08rem !important; font-weight: 600 !important; }
 
-        h3 {
-          font-size: 1.08rem !important;
-          font-weight: 600 !important;
-        }
-
-        p, label, [data-testid="stMarkdownContainer"] {
-          color: #d5deea;
-        }
-
-        [data-testid="stCaptionContainer"] {
-          color: #9eafc4;
-        }
+        p, label, [data-testid="stMarkdownContainer"] { color: #d5deea; }
+        [data-testid="stCaptionContainer"] { color: #9eafc4; }
 
         [data-testid="stMetric"] {
-          background: rgba(24, 39, 58, 0.72);
+          padding: 0.72rem 0.8rem;
           border: 1px solid rgba(119, 148, 181, 0.25);
           border-radius: 10px;
-          padding: 0.72rem 0.8rem;
+          background: rgba(24, 39, 58, 0.72);
         }
-
-        [data-testid="stMetricLabel"] {
-          color: #aebed1 !important;
-        }
-
+        [data-testid="stMetricLabel"] { color: #aebed1 !important; }
         [data-testid="stMetricValue"] {
           color: #f0f4f9 !important;
           font-weight: 620;
@@ -88,12 +62,7 @@ def apply_mobile_styles() -> None:
           border-radius: 10px;
           background: rgba(20, 33, 50, 0.68);
         }
-
-        [data-testid="stAlert"] {
-          border-radius: 9px;
-          border-width: 1px;
-        }
-
+        [data-testid="stAlert"] { border-radius: 9px; border-width: 1px; }
         [data-testid="stPlotlyChart"] {
           width: 100%;
           overflow: hidden;
@@ -103,56 +72,27 @@ def apply_mobile_styles() -> None:
         }
 
         .stButton > button {
-          border-radius: 8px;
           border: 1px solid #426d9a;
+          border-radius: 8px;
           background: #214d78;
           color: #f3f6fb;
           transition: background-color 120ms ease;
         }
-
         .stButton > button:hover {
           border-color: #6a96c2;
           background: #2b5d8b;
           color: #ffffff;
         }
-
-        hr {
-          border-color: rgba(133, 157, 186, 0.20);
-        }
+        hr { border-color: rgba(133, 157, 186, 0.20); }
 
         @media (max-width: 600px) {
-          .block-container {
-            padding-left: 0.65rem;
-            padding-right: 0.65rem;
-          }
-
-          h1 {
-            font-size: 1.45rem !important;
-          }
-
-          h2 {
-            font-size: 1.18rem !important;
-          }
-
-          h3 {
-            font-size: 1.02rem !important;
-          }
-
-          [data-testid="stMetric"] {
-            padding: 0.55rem 0.6rem;
-          }
-
-          [data-testid="stMetricLabel"] {
-            font-size: 0.72rem;
-          }
-
-          [data-testid="stMetricValue"] {
-            font-size: 1.18rem;
-          }
-
-          [data-testid="stPlotlyChart"] {
-            overflow: hidden;
-          }
+          .block-container { padding-left: 0.65rem; padding-right: 0.65rem; }
+          h1 { font-size: 1.45rem !important; }
+          h2 { font-size: 1.18rem !important; }
+          h3 { font-size: 1.02rem !important; }
+          [data-testid="stMetric"] { padding: 0.55rem 0.6rem; }
+          [data-testid="stMetricLabel"] { font-size: 0.72rem; }
+          [data-testid="stMetricValue"] { font-size: 1.18rem; }
         }
         </style>
         """,
