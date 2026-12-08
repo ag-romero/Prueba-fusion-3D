@@ -104,14 +104,18 @@ def build_tokamak_figure() -> go.Figure:
                 name="Líneas de campo (esquema)" if index == 0 else None,
                 legendgroup="field",
                 showlegend=bool(index == 0),
-                line={"color": "#69c9b0", "width": 2, "dash": "dash"},
+                line={"color": "#69a99b", "width": 2, "dash": "dash"},
                 hoverinfo="skip",
             )
         )
 
     figure.update_layout(
+        template="plotly_dark",
         height=390,
         margin={"l": 0, "r": 0, "t": 8, "b": 0},
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font={"color": "#d5deea"},
         scene={
             "xaxis": {"visible": False},
             "yaxis": {"visible": False},
@@ -120,7 +124,10 @@ def build_tokamak_figure() -> go.Figure:
             "camera": {"eye": {"x": 1.55, "y": 1.55, "z": 1.05}},
             "bgcolor": "rgba(0,0,0,0)",
         },
-        paper_bgcolor="rgba(0,0,0,0)",
-        legend={"orientation": "h", "y": 0.02},
+        legend={
+            "orientation": "h",
+            "y": 0.02,
+            "font": {"color": "#c5d1df"},
+        },
     )
     return figure
